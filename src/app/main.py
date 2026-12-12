@@ -16,7 +16,7 @@ from src import schema
 MODEL_PATH = "model.joblib"   # where the notebook saves the model (yes, hard-coded on purpose)
 FEATURES = ["tenure_months", "monthly_fee", "contract", "internet_service", "support_calls"]
 
-app = FastAPI(title="AI381 Lab 1 churn API")
+app = FastAPI(title="AI381 Lab 5 churn API")
 model = joblib.load(MODEL_PATH)
 try:
     with open("metadata.json", "r") as f:
