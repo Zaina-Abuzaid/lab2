@@ -5,14 +5,14 @@ Run it by hand (this is Round 1 of the race):
 Then send predictions with curl (see sample_request.json).
 """
 import json
+import time
 
 import joblib
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, Response
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 from pydantic import BaseModel, Field
-import time
-from fastapi import Request, Response
-from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
+
 from src import schema
 
 MODEL_PATH = "model.joblib"   # where the notebook saves the model (yes, hard-coded on purpose)
