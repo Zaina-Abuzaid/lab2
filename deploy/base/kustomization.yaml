@@ -11,4 +11,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/zaina-abuzaid/lab2
-    newTag: 799cf8ac96e90bbea2524fb894c4af8d718a399d
+    newTag: c655b0159bde7c746b724d167884acb907b61ff0
