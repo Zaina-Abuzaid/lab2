@@ -1,11 +1,11 @@
 {
   "summary": {
     "questions": 20,
-    "exact_match": 0.85,
-    "judge": 0.8,
+    "exact_match": 0.95,
+    "judge": 1.0,
     "exact_by_language": {
-      "en": 0.9333333333333333,
-      "ar": 0.6
+      "ar": 1.0,
+      "en": 0.9333333333333333
     },
     "threshold": 0.7
   },
@@ -14,9 +14,9 @@
       "id": "q01",
       "lang": "en",
       "type": "rag",
-      "exact": false,
-      "judge": 0.0,
-      "answer": "I do not know. The provided tool is for predicting customer churn, not for retrieving plan costs or support details."
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The Fiber 100 plan costs 25 JOD per month with speeds up to 100 Mbps. [Source: 01_plans.md]"
     },
     {
       "id": "q02",
@@ -24,7 +24,7 @@
       "type": "rag",
       "exact": true,
       "judge": 1.0,
-      "answer": "The DSL plan offers speeds up to 24 Mbps. [Source: 01_plans.md]"
+      "answer": "The DSL plan from Wadi Telecom offers speeds up to 24 Mbps. [Source: 01_plans.md]"
     },
     {
       "id": "q03",
@@ -32,7 +32,7 @@
       "type": "rag",
       "exact": true,
       "judge": 1.0,
-      "answer": "The DSL plan costs 15 JOD per month. [Source: 01_plans.md]"
+      "answer": "The DSL plan costs 15 JOD per month at Wadi Telecom. [Source: 01_plans.md]"
     },
     {
       "id": "q04",
@@ -40,15 +40,15 @@
       "type": "rag",
       "exact": true,
       "judge": 1.0,
-      "answer": "The Fiber 500 plan costs 39 JOD per month. [Source: 01_plans.md]"
+      "answer": "The Fiber 500 plan costs 39 JOD per month with speeds up to 500 Mbps. [Source: 01_plans.md]"
     },
     {
       "id": "q05",
       "lang": "en",
       "type": "rag",
-      "exact": true,
+      "exact": false,
       "judge": 1.0,
-      "answer": "The discount for a one-year contract is 10%. [Source: file.md]"
+      "answer": "For a one-year contract, customers receive a 15% savings on the monthly plan price. [Source: file.md]"
     },
     {
       "id": "q06",
@@ -56,7 +56,7 @@
       "type": "rag",
       "exact": true,
       "judge": 1.0,
-      "answer": "The discount for a two-year contract is 15 JOD."
+      "answer": "For a two-year contract, the discount is 15 JOD. [Source: file.md]"
     },
     {
       "id": "q07",
@@ -72,7 +72,7 @@
       "type": "rag",
       "exact": true,
       "judge": 1.0,
-      "answer": "The retention discount lasts for 3 months. [Source: 02_retention.md]"
+      "answer": "The retention discount lasts for 3 months. [Source: file.md]"
     },
     {
       "id": "q09",
@@ -110,25 +110,25 @@
       "id": "q13",
       "lang": "ar",
       "type": "rag",
-      "exact": false,
-      "judge": 0.0,
-      "answer": "العميل ذو الاشتراك الشهري الذي يزيد احتمال مغادرته عن 0.6 يُعرض عليه أيضاً عقد لمدة سنة مع راوتر Wi-Fi 7 مجاني. من المفترض أن العميل الذي تم تحديده هنا لا يحصل على أي عرض لأن احتمال مغادرته أقل من 0.6.\n\nSource: file.md"
+      "exact": true,
+      "judge": 1.0,
+      "answer": "باقة الألياف 100 تكلف 25 ديناراً شهرياً. [Source: 07_cancellation_ar.md]"
     },
     {
       "id": "q14",
       "lang": "ar",
       "type": "rag",
-      "exact": false,
-      "judge": 0.0,
-      "answer": "I don't know. The tool provided does not have the capability to fetch the price of the DSL subscription directly. It's designed to predict churn probabilities based on customer data. [Source: file.md]"
+      "exact": true,
+      "judge": 1.0,
+      "answer": "باقة DSL تكلف 15 ديناراً شهرياً. [Source: 07_cancellation_ar.md]"
     },
     {
       "id": "q15",
       "lang": "ar",
       "type": "rag",
       "exact": true,
-      "judge": 0.0,
-      "answer": "20%"
+      "judge": 1.0,
+      "answer": "20% [Source: 06_retention_ar.md]"
     },
     {
       "id": "q16",
@@ -144,7 +144,7 @@
       "type": "tool",
       "exact": true,
       "judge": 1.0,
-      "answer": "Based on the provided information and the churn model prediction, there is an 81.3% chance that the customer will leave. [Source: file.md]"
+      "answer": "Based on the information provided, a customer with 5 months tenure, 89.9 monthly charges, month-to-month contract, fiber internet, and 3 support calls has a 81.3% chance of leaving (churn probability). [Source: file.md]"
     },
     {
       "id": "q18",
@@ -168,7 +168,7 @@
       "type": "tool",
       "exact": true,
       "judge": 1.0,
-      "answer": "The churn probability for the customer is 0.813. Based on the retention policy, this customer would be offered a 20% discount for 3 months. [Source: file.md]"
+      "answer": "The churn probability for the customer is 0.813. Based on this probability, the retention team should offer a 20% discount for 3 months. [Source: 02_retention.md]"
     }
   ]
 }
