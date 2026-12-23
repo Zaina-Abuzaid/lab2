@@ -5,3 +5,8 @@ __pycache__/
 !artifacts/champion.json
 !artifacts/metadata.json
 !artifacts/model.joblib
+
+# Local MLflow files
+mlflow.db
+mlruns/
+.pytest_cache/
