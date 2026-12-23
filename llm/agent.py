@@ -107,10 +107,14 @@ def answer(question: str, client=None, model: str | None = None) -> dict:
         {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"},
     ]
     tool_calls = []
+    use_tool = bool(re.search(
+        r"\b(churn|leave|leaving|cancel|cancellation)\b|مغادرة|يغادر|ترك|إلغاء",
+        question, re.IGNORECASE,
+    ))
 
     for _ in range(3):  # at most three rounds: the model may call the tool once, then answers
         reply = client.chat.completions.create(
-            model=model, messages=messages, tools=TOOLS, temperature=0, max_tokens=300,
+            model=model, messages=messages, tools=TOOLS if use_tool else None, temperature=0, max_tokens=300,
             extra_body=settings.NO_THINKING,
         )
         msg = reply.choices[0].message
