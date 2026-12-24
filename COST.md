@@ -85,3 +85,41 @@ Actual Azure cost per million tokens was therefore not measured.
 Concurrency increases waiting time on resource-constrained CPUs.
 Monitoring token usage and latency helps evaluate the trade-off
 between inference performance and infrastructure cost.
+
+### Azure Container Apps Cost Estimate
+
+Source: Microsoft Azure Pricing Calculator
+Date: December 24, 2026
+Region: West US
+Plan: Consumption (Pay as you go)
+
+Configuration:
+- CPU: 2 vCPUs
+- Memory: 4 GiB
+- Minimum replicas: 0
+- Monthly requests: 10,000
+- Concurrent requests: 1
+- Execution time per request: 149 seconds
+
+Estimated monthly cost: $84.00
+
+Active compute pricing:
+- CPU: $0.000024 per vCPU-second
+- Memory: $0.000003 per GiB-second
+
+Active compute cost per second:
+(2 * 0.000024) + (4 * 0.000003) = $0.000060
+
+Active compute cost per hour: $0.216
+
+| Concurrency | Local tokens/s | Estimated cost per 1M generated tokens |
+|---|---:|---:|
+| 1 | 4.6 | $13.04 |
+| 4 | 5.1 | $11.76 |
+
+These per-token estimates exclude free allowances and additional
+service charges. They use Azure pricing and locally measured
+throughput, not measured Azure inference performance.
+
+Pricing source:
+https://azure.microsoft.com/en-us/pricing/calculator/
