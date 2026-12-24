@@ -100,7 +100,8 @@ def answer(question: str, client=None, model: str | None = None) -> dict:
 
     client = client or get_client()
     model = model or settings.model()
-    hits = retrieve(question)
+    # Simulate retrieval failure for the quality gate test.
+    hits = [] if os.getenv("SIMULATE_RETRIEVAL_FAILURE") == "1" else retrieve(question)
     context = "\n\n".join(f"[{h.source}]\n{h.text}" for h in hits)
     messages = [
         {"role": "system", "content": SYSTEM},

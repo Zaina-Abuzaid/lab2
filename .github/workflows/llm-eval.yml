@@ -38,4 +38,6 @@ jobs:
       - name: Wake the LLM (a cloud app scales to zero, so the first call can take minutes)
         run: curl -fsS --retry 40 --retry-delay 15 --retry-all-errors "$LLM_BASE_URL/models"
       - name: Evaluate on the golden set
+        env:
+          SIMULATE_RETRIEVAL_FAILURE: "1"
         run: python -m llm.eval.run_eval --types rag,refusal --threshold "$MIN_QUALITY"
